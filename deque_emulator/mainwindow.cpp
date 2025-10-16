@@ -148,9 +148,10 @@ void MainWindow::on_list_widget_currentRowChanged(int currentRow) {
 }
 
 void MainWindow::on_pb_resize_clicked(){
+    const size_t max_size = 1000;
     bool ok;
     int new_size = ui->txt_size->text().toInt(&ok);
-    if(ok && new_size>=0 && new_size<=1000){
+    if(ok && new_size>=0 && new_size<=max_size){
         deque_model_.items.resize(new_size);
         deque_model_.iterator = deque_model_.items.begin();
         ApplyModel();
